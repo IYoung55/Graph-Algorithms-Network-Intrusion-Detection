@@ -1,0 +1,2 @@
+# Milestone 3 development report
+The original heuristic pipeline remains available. A separate offline experiment extracts seven source-window features including graph degree and centrality, trains a seeded Random Forest and compares it with fixed destination/port thresholds on held-out synthetic scenarios. See README and outputs/ml_metrics.csv for results and limitations. Next steps: authorized benchmark data mapping, leakage-aware evaluation across hosts and time, integration of inference with the main pipeline, and usability improvements.

@@ -1,53 +1,51 @@
-# Graph Algorithms for Network Intrusion Detection — Milestone 1
+# Graph Algorithms for Network Intrusion Detection — Milestone 3
 
-**Build:** v0.1.0 | **Author:** Ivory Young | **Program:** Full Sail University CSMS
+**Version v0.3.0 | Full Sail University CSMS | Ivory Young**
 
-## Purpose
-A runnable Python prototype that imports network flow CSV records, constructs a directed communication graph, calculates degree centrality, highlights nodes meeting simple activity thresholds, and exports a graph PNG and CSV reports.
+This Python research prototype loads network-flow CSV files, builds a directed communication graph, computes node centrality, and exports heuristic review alerts. Milestone 3 retains fixed UTC time-window summaries and per-source median-baseline comparisons and adds a separate offline Random Forest experiment using graph features. **Alerts are not proof of malicious activity.** The included data is synthetic; there is no real-time packet capture or validated CICIDS2017 evaluation.
 
-**Important:** This is a teaching/research prototype, **not** a validated or production-ready intrusion detection system. A red node indicates a **heuristic review flag**, not proof of malicious activity. The included sample dataset is **synthetic**. There is no packet capture, real-time detection, trained ML model, or live network monitoring in this milestone.
-
-## Requirements
-- Python 3.10+ (3.11 recommended)
-- Packages in `requirements.txt`
-
-## Quick start (Windows PowerShell)
+## Run on Windows (PowerShell)
 ```powershell
 py -3 -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 $env:PYTHONPATH="src"
-python -m graph_ids --input data/sample_flows.csv
+python -m graph_ids --input data/sample_flows.csv --window-minutes 5
+python -m graph_ids.ml
 python -m unittest discover -s tests -v
 ```
 
-## Quick start (macOS/Linux)
+## Run on macOS/Linux
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-PYTHONPATH=src python -m graph_ids --input data/sample_flows.csv
+PYTHONPATH=src python -m graph_ids --input data/sample_flows.csv --window-minutes 5
+PYTHONPATH=src python -m graph_ids.ml
 PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
-## Outputs
-- `outputs/network_graph.png`: directed network graph; flagged sources are red
-- `outputs/node_metrics.csv`: in/out degrees and degree centrality
-- `outputs/review_alerts.csv`: explainable threshold-based review flags
+## Generated outputs
+- `outputs/network_graph.png`: communication graph with red review-flagged sources
+- `outputs/node_metrics.csv`: node degree metrics
+- `outputs/review_alerts.csv`: original full-dataset heuristic flags
+- `outputs/window_metrics.csv`: per-source, per-window traffic summary and flags
+- `outputs/window_alerts.csv`: flagged time-window records and explanations
 
-## Input CSV schema
+## CSV schema
 `timestamp,src_ip,dst_ip,protocol,bytes,dst_port`
 
-`timestamp` is parsed as UTC; `src_ip` and `dst_ip` must be valid IP addresses; `bytes` and `dst_port` must be nonnegative, and port must be an integer at most 65535.
+## Options
+`--destination-threshold 5 --port-threshold 6 --window-minutes 5 --baseline-multiplier 2.0`
 
-## Heuristic configuration
-```bash
-PYTHONPATH=src python -m graph_ids --input data/sample_flows.csv --destination-threshold 5 --port-threshold 6
-```
-Flags sources with **at least 5 distinct destinations OR at least 6 distinct destination ports** over the entire imported dataset. This is not a time-windowed rate detector. Thresholds are illustrative and not tuned to a validated dataset.
+Baseline compares each source's window flow count with its median across **observed windows** only. Missing inactive windows are not imputed; this is an exploratory heuristic, not a statistically calibrated detector. Use authorized data only.
 
-## Repository and release
-Follow `docs/GITHUB_SUBMISSION.md` to create your own GitHub repository, commit/push the code, publish a v0.1.0 release ZIP, and capture the required screenshot. **No GitHub repository or advisor notification has been created or sent on your behalf.**
+## GitHub release
+Commit and push files to your existing repository, then create tag `v0.3.0` and attach the ZIP to the release. Capture a screenshot, update your project board, and send the release link to your advisor. No GitHub actions or advisor messages have been sent automatically.
 
-## Next milestone
-Time-windowed analysis, baseline comparison, labeled dataset evaluation, better anomaly methods, and usability improvements. See `docs/MILESTONE_REPORT.md`.
+## Milestone 3 offline experiment
+Run `python -m graph_ids.ml` with PYTHONPATH set to src. This generates 40 synthetic scenarios, each containing eight source-window examples (320 total). A seeded group split holds out 10 scenarios (80 examples); 30 scenarios (240 examples) train the Random Forest. Graph features are computed separately within each scenario. Source IP and scenario identifiers are excluded from model features. The same synthetic hosts and generation rules recur across scenarios; this is not an unseen-host or real-world evaluation. Labels are assigned by the simulator, not inferred from actual attacks. The classifier is a separate offline experiment, not integrated into live detection or the original CSV CLI.
+
+Outputs: synthetic_labeled_flows.csv, ml_features.csv, ml_predictions.csv, ml_metrics.csv, ml_confusion_matrix.png, ml_feature_importance.png. The fixed-threshold comparison uses destination and port counts only, not the median baseline.
+
+Observed synthetic holdout: Random Forest accuracy 96.25%, precision 100%, recall 85%, F1 91.89%; fixed threshold accuracy 65%, precision 39.47%, recall 75%, F1 51.72%. All 13 automated tests passed in the build environment. These scores reflect simulator assumptions, not real attack detection.

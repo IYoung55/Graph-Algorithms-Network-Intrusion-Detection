@@ -1,0 +1,2 @@
+# Milestone 3 submission
+Version v0.3.0. Upload this folder to the existing capstone repository, commit, create release tag v0.3.0 from main, attach the ZIP, and capture the commit/release screenshot. Share release with advisor. Update issue #8 to reflect the offline classifier; #7 and #10 remain in progress if further evaluation is planned. #9 remains open for UI work. Verify project board access. No external upload or email has been performed.
