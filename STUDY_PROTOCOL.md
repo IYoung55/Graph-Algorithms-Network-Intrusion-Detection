@@ -1,0 +1,9 @@
+# Research iteration v0.4.0 — Ivory Young
+## Study design
+Proposed question: Does a Random Forest using source-window graph features improve F1 relative to fixed destination/port thresholds on held-out scenarios? Hypothesis: F1 is higher for Random Forest. This is a computational experiment, not a human-participant study.
+## Methods
+Use directed IP communication graphs, degree centrality, flow count, unique destinations and ports, byte totals and in/out degree. Generate 40 synthetic scenarios with eight source-window observations each. Hold out 10 scenarios using seed 42; train on 30. Random Forest: 150 trees, depth 6, minimum leaf 2, balanced class weights. Compare with destination count >=5 or port count >=6. Report positive-class precision, recall, F1 and overall accuracy. Preserve predictions and metrics for reproducibility.
+## Data collection and future validation
+Existing data are simulator-generated. For future CICIDS2017 evaluation obtain authorized flow data with endpoint identifiers, timestamps, destination ports, protocol, byte counts and labels. Document provenance, mapping, missingness and timezone; do not invent missing endpoints. Define source-window labels explicitly for mixed traffic, partition by independent capture periods before feature extraction, and keep a final untouched test set. No benchmark data have been collected or evaluated here.
+## Ethics and limitations
+Use authorized data only; minimize identifiers and restrict access to sensitive captures. No participant recruitment or consent collection is represented here. Confirm any IRB requirements with the advisor before human-subject work. Synthetic labels reflect simulator assumptions and recurring hosts; results cannot establish operational accuracy. The integrated OR rule is experimental and has not been independently validated. Review flags are not confirmed attacks.

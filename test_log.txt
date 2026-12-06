@@ -1,0 +1,20 @@
+test_centrality (test_core.TestGraphIDS.test_centrality) ... ok
+test_graph_nodes_edges (test_core.TestGraphIDS.test_graph_nodes_edges) ... ok
+test_heuristic_flags (test_core.TestGraphIDS.test_heuristic_flags) ... ok
+test_high_threshold_no_flags (test_core.TestGraphIDS.test_high_threshold_no_flags) ... ok
+test_invalid_threshold (test_core.TestGraphIDS.test_invalid_threshold) ... ok
+test_load_validation (test_core.TestGraphIDS.test_load_validation) ... ok
+test_flags (test_integrated.IntegratedTests.test_flags) ... ok
+test_invalid_window (test_integrated.IntegratedTests.test_invalid_window) ... ok
+test_features (test_ml.MLTests.test_features) ... ok
+test_group_holdout (test_ml.MLTests.test_group_holdout) ... ok
+test_reproducible (test_ml.MLTests.test_reproducible) ... ok
+test_invalid_parameters (test_windows.WindowTests.test_invalid_parameters) ... ok
+test_no_false_baseline_with_single_window (test_windows.WindowTests.test_no_false_baseline_with_single_window) ... ok
+test_two_windows_and_alert (test_windows.WindowTests.test_two_windows_and_alert) ... ok
+test_window_boundary (test_windows.WindowTests.test_window_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.766s
+
+OK

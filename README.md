@@ -1,6 +1,6 @@
-# Graph Algorithms for Network Intrusion Detection — Milestone 3
+# Graph Algorithms for Network Intrusion Detection — Milestone 4
 
-**Version v0.3.0 | Full Sail University CSMS | Ivory Young**
+**Version v0.4.0 | Full Sail University CSMS | Ivory Young**
 
 This Python research prototype loads network-flow CSV files, builds a directed communication graph, computes node centrality, and exports heuristic review alerts. Milestone 3 retains fixed UTC time-window summaries and per-source median-baseline comparisons and adds a separate offline Random Forest experiment using graph features. **Alerts are not proof of malicious activity.** The included data is synthetic; there is no real-time packet capture or validated CICIDS2017 evaluation.
 
@@ -41,7 +41,7 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 Baseline compares each source's window flow count with its median across **observed windows** only. Missing inactive windows are not imputed; this is an exploratory heuristic, not a statistically calibrated detector. Use authorized data only.
 
 ## GitHub release
-Commit and push files to your existing repository, then create tag `v0.3.0` and attach the ZIP to the release. Capture a screenshot, update your project board, and send the release link to your advisor. No GitHub actions or advisor messages have been sent automatically.
+Commit and push files to your existing repository, then create tag `v0.4.0` and attach the ZIP to the release. Capture a screenshot, update your project board, and send the release link to your advisor. No GitHub actions or advisor messages have been sent automatically.
 
 ## Milestone 3 offline experiment
 Run `python -m graph_ids.ml` with PYTHONPATH set to src. This generates 40 synthetic scenarios, each containing eight source-window examples (320 total). A seeded group split holds out 10 scenarios (80 examples); 30 scenarios (240 examples) train the Random Forest. Graph features are computed separately within each scenario. Source IP and scenario identifiers are excluded from model features. The same synthetic hosts and generation rules recur across scenarios; this is not an unseen-host or real-world evaluation. Labels are assigned by the simulator, not inferred from actual attacks. The classifier is a separate offline experiment, not integrated into live detection or the original CSV CLI.
@@ -49,3 +49,6 @@ Run `python -m graph_ids.ml` with PYTHONPATH set to src. This generates 40 synth
 Outputs: synthetic_labeled_flows.csv, ml_features.csv, ml_predictions.csv, ml_metrics.csv, ml_confusion_matrix.png, ml_feature_importance.png. The fixed-threshold comparison uses destination and port counts only, not the median baseline.
 
 Observed synthetic holdout: Random Forest accuracy 96.25%, precision 100%, recall 85%, F1 91.89%; fixed threshold accuracy 65%, precision 39.47%, recall 75%, F1 51.72%. All 13 automated tests passed in the build environment. These scores reflect simulator assumptions, not real attack detection.
+
+## Milestone 4 additions (v0.4.0)
+The main CLI now exports `combined_review.csv`, combining a synthetic-trained Random Forest flag with fixed destination/port thresholds using OR. It does not use input labels as truth. This experimental model is retrained on synthetic scenarios each run; its flags are not calibrated or validated on real traffic. The original offline experiment remains available. Research protocol and preliminary findings are in `research/`. Prior Milestone 3 results are retained. CICIDS2017 adapter and interactive dashboard remain future work.
