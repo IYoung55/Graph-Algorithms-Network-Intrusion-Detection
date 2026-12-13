@@ -7,7 +7,7 @@ from .visualize import save_graph
 from .integrated import combined_review
 
 def main():
-    parser = argparse.ArgumentParser(description="Graph IDS milestone 4 demonstration")
+    parser = argparse.ArgumentParser(description="Graph IDS milestone 5 demonstration")
     parser.add_argument("--input", default="data/sample_flows.csv", help="CSV network flows")
     parser.add_argument("--output", default="outputs", help="Output directory")
     parser.add_argument("--destination-threshold", type=int, default=5)
@@ -18,7 +18,7 @@ def main():
     output = Path(args.output)
     output.mkdir(parents=True, exist_ok=True)
     flows = load_flows(args.input)
-    combined_review(flows, args.window_minutes).to_csv(output / "combined_review.csv", index=False)
+    combined_review(flows, args.window_minutes, args.destination_threshold, args.port_threshold).to_csv(output / "combined_review.csv", index=False)
     graph = build_graph(flows)
     metrics = node_metrics(graph)
     alerts = detect_anomalies(flows, args.destination_threshold, args.port_threshold)
