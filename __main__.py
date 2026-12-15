@@ -7,7 +7,7 @@ from .visualize import save_graph
 from .integrated import combined_review
 
 def main():
-    parser = argparse.ArgumentParser(description="Graph IDS milestone 5 demonstration")
+    parser = argparse.ArgumentParser(description="Graph IDS milestone 6 demonstration")
     parser.add_argument("--input", default="data/sample_flows.csv", help="CSV network flows")
     parser.add_argument("--output", default="outputs", help="Output directory")
     parser.add_argument("--destination-threshold", type=int, default=5)

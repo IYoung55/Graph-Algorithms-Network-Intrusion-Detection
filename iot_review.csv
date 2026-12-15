@@ -1,0 +1,11 @@
+src_ip,device_type,window_start,flow_count,unique_destinations,total_bytes,risk_score,review_required,reason,recommendation
+10.0.0.2,simulated camera,2026-11-01 12:00:00+00:00,1,1,694,0,False,No configured policy violation,Continue routine monitoring.
+10.0.0.2,simulated camera,2026-11-01 12:05:00+00:00,3,2,6269,50,True,Destination outside configured allowlist; Destination fan-out exceeds configured limit,Verify device inventory and expected services; inspect authorized logs before containment.
+10.0.0.2,simulated camera,2026-11-01 12:10:00+00:00,2,2,2201,50,True,Destination outside configured allowlist; Destination fan-out exceeds configured limit,Verify device inventory and expected services; inspect authorized logs before containment.
+10.0.0.2,simulated camera,2026-11-01 12:15:00+00:00,1,1,1798,25,True,Destination outside configured allowlist,Verify device inventory and expected services; inspect authorized logs before containment.
+10.0.0.2,simulated camera,2026-11-01 12:20:00+00:00,1,1,2108,25,True,Destination outside configured allowlist,Verify device inventory and expected services; inspect authorized logs before containment.
+10.0.0.3,simulated sensor,2026-11-01 12:00:00+00:00,1,1,1622,0,False,No configured policy violation,Continue routine monitoring.
+10.0.0.3,simulated sensor,2026-11-01 12:05:00+00:00,1,1,1029,25,True,Destination outside configured allowlist,Verify device inventory and expected services; inspect authorized logs before containment.
+10.0.0.3,simulated sensor,2026-11-01 12:10:00+00:00,1,1,1864,25,True,Destination outside configured allowlist,Verify device inventory and expected services; inspect authorized logs before containment.
+10.0.0.3,simulated sensor,2026-11-01 12:15:00+00:00,2,2,3312,50,True,Destination outside configured allowlist; Destination fan-out exceeds configured limit,Verify device inventory and expected services; inspect authorized logs before containment.
+10.0.0.3,simulated sensor,2026-11-01 12:20:00+00:00,1,1,1203,25,True,Destination outside configured allowlist,Verify device inventory and expected services; inspect authorized logs before containment.

@@ -1,0 +1,12 @@
+10 observed inventory-matched device windows; 8 flagged. Flags are policy indicators, not confirmed attacks.
+
+10.0.0.2: Destination outside configured allowlist; Destination fan-out exceeds configured limit (policy score 50/100)
+10.0.0.2: Destination outside configured allowlist; Destination fan-out exceeds configured limit (policy score 50/100)
+10.0.0.3: Destination outside configured allowlist; Destination fan-out exceeds configured limit (policy score 50/100)
+10.0.0.2: Destination outside configured allowlist (policy score 25/100)
+10.0.0.2: Destination outside configured allowlist (policy score 25/100)
+10.0.0.3: Destination outside configured allowlist (policy score 25/100)
+10.0.0.3: Destination outside configured allowlist (policy score 25/100)
+10.0.0.3: Destination outside configured allowlist (policy score 25/100)
+
+Verify inventory and expected services, inspect authorized logs, and consult the network owner before containment. No automatic actions are taken.
